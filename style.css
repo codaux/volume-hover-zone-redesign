@@ -233,6 +233,10 @@ h1 {
   margin: 0 8px 0 2px;
 }
 
+.progress-track--inline + .player-button {
+  margin-left: auto;
+}
+
 .progress-track__buffer,
 .progress-track__played {
   position: absolute;
@@ -299,11 +303,11 @@ h1 {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 0px;
 }
 
 .volume-control--before {
-  gap: 0;
+  gap: 2px;
 }
 
 .volume-slider-wrap {
@@ -466,6 +470,7 @@ h1 {
   }
 
   .control-bar {
+    flex-wrap: wrap;
     gap: 7px;
   }
 
@@ -476,19 +481,25 @@ h1 {
   }
 
   .timecode {
-    max-width: 86px;
+    max-width: 72px;
     overflow: hidden;
     font-size: 0.74rem;
     text-overflow: ellipsis;
   }
 
+  .progress-track--inline {
+    order: -1;
+    flex: 0 0 100%;
+    margin: 0 0 4px;
+  }
+
   .volume-slot {
-    flex-basis: 132px;
+    flex-basis: 112px;
   }
 
   .volume-slider-wrap,
   .volume-slider {
-    width: 72px;
+    width: 52px;
   }
 
   .volume-control--before .volume-slider-wrap {
@@ -496,11 +507,11 @@ h1 {
   }
 
   .volume-control--before.is-active .volume-slider-wrap {
-    width: 72px;
+    width: 52px;
   }
 
   .volume-hit-zone {
-    width: 132px;
+    width: 112px;
     margin: -12px 0;
     padding: 12px 14px 12px 12px;
   }

@@ -41,7 +41,36 @@ function hideAfterVolume() {
   }, 200);
 }
 
-beforeVolume.addEventListener("mouseenter", () => setBeforeVolumeOpen(true));
+function isInsideRect(x, y, rect, padding = 0) {
+  return (
+    x >= rect.left - padding &&
+    x <= rect.right + padding &&
+    y >= rect.top - padding &&
+    y <= rect.bottom + padding
+  );
+}
+
+function isPointerOnVisibleBeforeControl(event) {
+  const beforeButton = beforeVolume.querySelector(".player-button");
+  const beforeSlider = beforeVolume.querySelector(".volume-slider");
+
+  return (
+    isInsideRect(event.clientX, event.clientY, beforeButton.getBoundingClientRect()) ||
+    isInsideRect(event.clientX, event.clientY, beforeSlider.getBoundingClientRect(), 2)
+  );
+}
+
+beforeVolume
+  .querySelector(".player-button")
+  .addEventListener("mouseenter", () => setBeforeVolumeOpen(true));
+beforeVolume.addEventListener("mousemove", (event) => {
+  if (
+    beforeVolume.classList.contains("is-active") &&
+    !isPointerOnVisibleBeforeControl(event)
+  ) {
+    setBeforeVolumeOpen(false);
+  }
+});
 beforeVolume.addEventListener("mouseleave", () => setBeforeVolumeOpen(false));
 beforeVolume.addEventListener("focusin", () => setBeforeVolumeOpen(true));
 beforeVolume.addEventListener("focusout", (event) => {
