@@ -222,10 +222,15 @@ h1 {
 .progress-track {
   position: relative;
   height: 4px;
-  margin-bottom: 14px;
   overflow: hidden;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.18);
+}
+
+.progress-track--inline {
+  flex: 1 1 150px;
+  min-width: 80px;
+  margin: 0 8px 0 2px;
 }
 
 .progress-track__buffer,
@@ -282,11 +287,6 @@ h1 {
   white-space: nowrap;
 }
 
-.control-spacer {
-  flex: 0.72 1 auto;
-  min-width: 24px;
-}
-
 .volume-slot {
   display: flex;
   flex: 0 0 162px;
@@ -303,7 +303,7 @@ h1 {
 }
 
 .volume-control--before {
-  gap: 2px;
+  gap: 0;
 }
 
 .volume-slider-wrap {
