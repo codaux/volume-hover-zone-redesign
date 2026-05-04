@@ -56,7 +56,7 @@ function isPointerOnVisibleBeforeControl(event) {
 
   return (
     isInsideRect(event.clientX, event.clientY, beforeButton.getBoundingClientRect()) ||
-    isInsideRect(event.clientX, event.clientY, beforeSlider.getBoundingClientRect(), 2)
+    isInsideRect(event.clientX, event.clientY, beforeSlider.getBoundingClientRect())
   );
 }
 
