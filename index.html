@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Volume Hover Zone Redesign</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="hero">
+        <p class="eyebrow">UX micro interaction case study</p>
+        <h1>Volume Hover Zone Redesign</h1>
+        <p class="subtitle">
+          A small interaction fix for a frustrating video player control.
+        </p>
+      </header>
+
+      <section class="comparison-grid" aria-label="Volume control comparison">
+        <article class="case-card">
+          <div class="case-card__header">
+            <div>
+              <p class="card-kicker">Before</p>
+              <h2>Narrow hover target</h2>
+            </div>
+            <span class="badge badge--warning">fragile</span>
+          </div>
+
+          <div class="video-player" aria-label="Before video player mockup">
+            <div class="poster poster--before">
+              <div class="poster-copy">
+                <span>Now playing</span>
+                <strong>Night Drive</strong>
+              </div>
+            </div>
+
+            <div class="control-overlay">
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-track__buffer"></span>
+                <span class="progress-track__played"></span>
+              </div>
+
+              <div class="control-bar">
+                <button class="player-button" type="button" aria-label="Play">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+
+                <span class="timecode">01:18 / 04:36</span>
+
+                <div class="control-spacer"></div>
+
+                <div class="volume-slot">
+                  <div class="volume-control volume-control--before" data-before-volume>
+                    <button class="player-button" type="button" aria-label="Volume">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                        <path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      </svg>
+                    </button>
+                    <div class="volume-slider-wrap" aria-hidden="true">
+                      <input
+                        class="volume-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="72"
+                        aria-label="Before volume"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button class="player-button" type="button" aria-label="Settings">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5z" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M19.4 13.5a7.9 7.9 0 0 0 .05-3l2-1.55-2-3.45-2.45 1a8 8 0 0 0-2.6-1.5L14 2.4h-4L9.6 5a8 8 0 0 0-2.6 1.5l-2.45-1-2 3.45 2 1.55a7.9 7.9 0 0 0 .05 3l-2.05 1.6 2 3.45 2.5-1.05a8 8 0 0 0 2.55 1.48L10 21.6h4l.4-2.62a8 8 0 0 0 2.55-1.48l2.5 1.05 2-3.45-2.05-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <button class="player-button" type="button" aria-label="Fullscreen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-card__header">
+            <div>
+              <p class="card-kicker">After</p>
+              <h2>Expanded hover zone</h2>
+            </div>
+            <button class="debug-toggle" type="button" aria-pressed="false">
+              Show hover zone
+            </button>
+          </div>
+
+          <div class="video-player video-player--after" aria-label="After video player mockup">
+            <div class="poster poster--after">
+              <div class="poster-copy">
+                <span>Now playing</span>
+                <strong>Night Drive</strong>
+              </div>
+            </div>
+
+            <div class="control-overlay">
+              <div class="progress-track" aria-hidden="true">
+                <span class="progress-track__buffer"></span>
+                <span class="progress-track__played"></span>
+              </div>
+
+              <div class="control-bar">
+                <button class="player-button" type="button" aria-label="Play">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+
+                <span class="timecode">01:18 / 04:36</span>
+
+                <div class="control-spacer"></div>
+
+                <div class="volume-slot volume-slot--after">
+                  <div class="volume-hit-zone" data-volume-zone>
+                    <button class="player-button" type="button" aria-label="Volume">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                        <path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                      </svg>
+                    </button>
+                    <div class="volume-slider-wrap" aria-hidden="true">
+                      <input
+                        class="volume-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="72"
+                        aria-label="After volume"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <button class="player-button" type="button" aria-label="Settings">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 15.5A3.5 3.5 0 1 0 12 8a3.5 3.5 0 0 0 0 7.5z" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M19.4 13.5a7.9 7.9 0 0 0 .05-3l2-1.55-2-3.45-2.45 1a8 8 0 0 0-2.6-1.5L14 2.4h-4L9.6 5a8 8 0 0 0-2.6 1.5l-2.45-1-2 3.45 2 1.55a7.9 7.9 0 0 0 .05 3l-2.05 1.6 2 3.45 2.5-1.05a8 8 0 0 0 2.55 1.48L10 21.6h4l.4-2.62a8 8 0 0 0 2.55-1.48l2.5 1.05 2-3.45-2.05-1.6z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </button>
+
+                <button class="player-button" type="button" aria-label="Fullscreen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M8 4H4v4M16 4h4v4M8 20H4v-4M16 20h4v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="explanation" aria-label="Case study explanation">
+        <article>
+          <h2>Problem</h2>
+          <p>
+            The volume slider disappears too easily because the hover target is
+            too small.
+          </p>
+        </article>
+        <article>
+          <h2>Solution</h2>
+          <p>
+            The active hover area is expanded around the slider, so the user can
+            move naturally without losing the control.
+          </p>
+        </article>
+        <article>
+          <h2>UX benefit</h2>
+          <p>
+            This reduces frustration, improves control accuracy, and makes the
+            player feel more forgiving.
+          </p>
+        </article>
+      </section>
+
+      <section class="technical-notes" aria-label="Technical notes">
+        <p class="eyebrow">Technical notes</p>
+        <p>
+          The solution uses a moderately larger invisible hover container around
+          the volume control, plus a 200 ms hide delay, instead of relying only
+          on the visible icon and slider.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
